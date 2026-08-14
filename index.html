@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Everything I Own</title>
 <style>
 @font-face {
@@ -16,7 +16,7 @@
 :root {
   --bg: #F3F4F0;
   --surface: #FFFFFF;
-  --surface-2: #EBEDE7;
+  --surface-2: #EAECE6;
   --ink: #232E38;
   --muted: #5C6B77;
   --line: #DBDFD6;
@@ -24,44 +24,43 @@
   --accent-ink: #2E2306;
   --denim: #3A6B9E;
   --sale: #2E7D5B;
-  --sale-bg: #E3F0E9;
   --danger: #B4463A;
-  --shadow: 0 1px 2px rgba(35,46,56,.06), 0 8px 24px rgba(35,46,56,.07);
-  --hole: #F3F4F0;
+  --draft: #8A5CC4;
+  --shadow: 0 1px 2px rgba(35,46,56,.06), 0 6px 20px rgba(35,46,56,.08);
+  --scrim: linear-gradient(to top, rgba(12,18,24,.86) 0%, rgba(12,18,24,.55) 42%, rgba(12,18,24,0) 100%);
+  --safe-b: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #151B22;
-    --surface: #1E2630;
-    --surface-2: #232D38;
+    --bg: #14191F;
+    --surface: #1D242C;
+    --surface-2: #232C35;
     --ink: #E9ECEE;
-    --muted: #93A1AD;
-    --line: #313C48;
+    --muted: #94A2AE;
+    --line: #2F3945;
     --accent: #F0B03C;
     --accent-ink: #2E2306;
     --denim: #7FA9D4;
     --sale: #58B58B;
-    --sale-bg: #1E332B;
     --danger: #E08074;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-    --hole: #151B22;
+    --draft: #B18AE0;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.4);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #151B22;
-  --surface: #1E2630;
-  --surface-2: #232D38;
+  --bg: #14191F;
+  --surface: #1D242C;
+  --surface-2: #232C35;
   --ink: #E9ECEE;
-  --muted: #93A1AD;
-  --line: #313C48;
+  --muted: #94A2AE;
+  --line: #2F3945;
   --accent: #F0B03C;
   --accent-ink: #2E2306;
   --denim: #7FA9D4;
   --sale: #58B58B;
-  --sale-bg: #1E332B;
   --danger: #E08074;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
-  --hole: #151B22;
+  --draft: #B18AE0;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.4);
 }
 
 * { box-sizing: border-box; }
@@ -71,307 +70,335 @@ body {
   color: var(--ink);
   font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--denim); outline-offset: 2px; }
+img { display: block; }
 
-.wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 80px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px calc(120px + var(--safe-b)); }
 
 /* ---------- header ---------- */
-header.top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
 h1 {
   font-family: 'Brico', -apple-system, "Segoe UI", sans-serif;
   font-weight: 800;
-  font-size: clamp(30px, 5.5vw, 44px);
+  font-size: clamp(26px, 6vw, 38px);
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.02;
   margin: 0;
-  text-wrap: balance;
 }
 h1 .tilt { display: inline-block; color: var(--accent); transform: rotate(-4deg); }
-.subtitle { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
-.top-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.tagline { color: var(--muted); font-size: 13px; margin: 3px 0 0; }
+.top-actions { margin-left: auto; display: flex; gap: 6px; flex: none; }
 
-.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.iconbtn {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+.iconbtn:hover { border-color: var(--denim); }
+
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
 .stat {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 10px 16px;
-  min-width: 130px;
+  padding: 7px 9px;
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 .stat b {
   display: block;
   font-family: 'Brico', sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 17px;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.stat span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.stat.sale b { color: var(--sale); }
+.stat span {
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.stat.money b { color: var(--sale); }
+@media (max-width: 430px) { .stat b { font-size: 15px; } .stat { padding: 6px 7px; } }
+
+/* ---------- triage banner ---------- */
+.triage {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--draft);
+  background: color-mix(in srgb, var(--draft) 10%, var(--surface));
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.triage .t-txt { flex: 1; min-width: 140px; }
+.triage small { font-size: 12px; line-height: 1.35; display: block; }
+.triage b { font-family: 'Brico', sans-serif; font-weight: 700; display: block; }
+.triage small { color: var(--muted); }
 
 /* ---------- toolbar ---------- */
-.toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 999px;
-  padding: 5px 13px;
-  font-size: 13px;
-  cursor: pointer;
-  color: var(--ink);
-  transition: border-color .12s, background .12s;
-}
-.chip:hover { border-color: var(--denim); }
-.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.chip.on.sale-chip { background: var(--sale); border-color: var(--sale); color: #fff; }
-.searchrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+.searchrow { display: flex; gap: 8px; }
 .searchrow input[type="search"] {
-  flex: 1; min-width: 180px;
+  flex: 1; min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 9px 12px;
 }
 .searchrow select {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 10px;
+  border-radius: 10px;
+  padding: 9px 8px;
+  max-width: 44%;
 }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip.on.c-sale { background: var(--sale); border-color: var(--sale); color: #fff; }
+.chip.on.c-draft { background: var(--draft); border-color: var(--draft); color: #fff; }
 
 /* ---------- buttons ---------- */
 .btn {
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: 10px;
+  padding: 9px 15px;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color .12s, transform .12s;
 }
 .btn:hover { border-color: var(--denim); }
 .btn:active { transform: translateY(1px); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.magic { background: var(--draft); border-color: var(--draft); color: #fff; font-weight: 600; }
 .btn.quiet { border-color: transparent; background: transparent; color: var(--muted); }
 .btn.quiet:hover { color: var(--ink); }
 .btn.danger { color: var(--danger); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
 
-/* ---------- grid & cards ---------- */
+/* ---------- photo grid ---------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
-}
-.card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .15s, box-shadow .15s;
-}
-.card:hover { transform: translateY(-2px); }
-/* tag hole, like a swing tag */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 10px; left: 10px;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--hole);
-  border: 1px solid var(--line);
-  z-index: 2;
-}
-.card .pic {
-  height: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 56px;
-  background: var(--surface-2);
-  border-bottom: 1px dashed var(--line);
-}
-.card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.card .name { font-family: 'Brico', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.2; }
-.card .meta { color: var(--muted); font-size: 12.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; flex: none; }
-.card .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
-.price { font-variant-numeric: tabular-nums; font-weight: 600; }
-.pill {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 2px 7px;
-  color: var(--muted);
-}
-.sale-tag {
-  position: absolute;
-  top: 10px; right: -1px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  padding: 3px 10px 3px 12px;
-  border-radius: 4px 0 0 4px;
-  z-index: 2;
-}
-.cat-strip {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--muted);
-  border-top: 1px dashed var(--line);
-  padding: 5px 14px;
-  background: var(--surface-2);
-}
-.vinted-link {
-  font-size: 12.5px;
-  color: var(--denim);
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 3px 8px;
-}
-.vinted-link:hover { border-color: var(--denim); }
-
-/* ---------- empty state ---------- */
-.empty {
-  text-align: center;
-  padding: 70px 20px;
-  border: 2px dashed var(--line);
-  border-radius: 14px;
-  color: var(--muted);
-}
-.empty .big { font-size: 52px; margin-bottom: 8px; }
-.empty h2 { font-family: 'Brico', sans-serif; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
-.empty p { max-width: 420px; margin: 0 auto 18px; }
-.empty .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-/* ---------- modal ---------- */
-dialog {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--ink);
-  padding: 0;
-  width: min(520px, calc(100vw - 32px));
-  max-height: 88vh;
-  box-shadow: var(--shadow);
-}
-dialog::backdrop { background: rgba(15, 20, 26, .45); }
-.modal-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 20px 12px;
-  border-bottom: 1px dashed var(--line);
-}
-.modal-head h2 { font-family: 'Brico', sans-serif; font-weight: 700; font-size: 20px; margin: 0; }
-.modal-body { padding: 16px 20px 20px; overflow-y: auto; max-height: calc(88vh - 60px); }
-.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-.field label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.field input, .field select, .field textarea {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 10px;
-  width: 100%;
-}
-.field textarea { resize: vertical; min-height: 60px; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.photo-drop {
-  display: flex; align-items: center; gap: 12px;
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  padding: 10px;
-}
-.photo-drop .thumb {
-  width: 64px; height: 64px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 30px;
-  overflow: hidden;
-  flex: none;
-}
-.photo-drop .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.sale-box {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px;
-  margin-bottom: 12px;
-  background: var(--surface-2);
-}
-.sale-box.on { background: var(--sale-bg); border-color: var(--sale); }
-.sale-box .toggle-row { display: flex; align-items: center; gap: 10px; }
-.sale-box .toggle-row label { font-weight: 600; cursor: pointer; }
-.sale-fields { margin-top: 10px; display: none; }
-.sale-box.on .sale-fields { display: block; }
-.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
-.modal-actions .btn.danger { margin-right: auto; }
-
-/* outfit modal */
-.outfit { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
-.outfit .piece {
-  display: flex; align-items: center; gap: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 12px;
-  background: var(--bg);
-}
-.outfit .piece .em { font-size: 28px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--surface-2); border-radius: 8px; overflow: hidden; flex: none; }
-.outfit .piece .em img { width: 100%; height: 100%; object-fit: cover; }
-.outfit .piece b { font-family: 'Brico', sans-serif; }
-.outfit .piece span { color: var(--muted); font-size: 12.5px; display: block; }
-
-.backup-area { width: 100%; min-height: 140px; font: 12px/1.4 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
-.hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 12px; }
-
-.toast {
-  position: fixed;
-  bottom: 20px; left: 50%;
-  transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 8px;
-  padding: 9px 16px;
-  font-size: 14px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s;
-  z-index: 50;
-}
-.toast.show { opacity: 1; }
-
-.section-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--muted);
-  margin: 26px 0 10px;
-  display: flex;
-  align-items: center;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 10px;
 }
-.section-label::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+.tile {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .14s;
 }
-@media (max-width: 560px) {
-  .two { grid-template-columns: 1fr; }
-  .top-actions { margin-left: 0; }
+.tile:hover { transform: translateY(-2px); }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile .ph {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46px;
 }
+.tile .cap {
+  position: absolute; inset: auto 0 0 0;
+  background: var(--scrim);
+  color: #fff;
+  padding: 22px 10px 9px;
+  pointer-events: none;
+}
+.tile .cap .nm {
+  font-family: 'Brico', sans-serif; font-weight: 700;
+  font-size: 14px; line-height: 1.18;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+.tile .cap .sub {
+  font-size: 11.5px; opacity: .88; margin-top: 2px;
+  display: flex; gap: 6px; align-items: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tile .cap .sub .pr { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.badge {
+  position: absolute; top: 8px;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 999px;
+}
+.badge.sale { right: 8px; background: var(--accent); color: var(--accent-ink); }
+.badge.draft { left: 8px; background: var(--draft); color: #fff; }
+.tile.busy::after {
+  content: "✨ reading…";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(12,18,24,.62); color: #fff;
+  font-size: 13px; font-weight: 600;
+}
+
+/* ---------- empty ---------- */
+.empty {
+  text-align: center; padding: 56px 20px;
+  border: 2px dashed var(--line); border-radius: 16px; color: var(--muted);
+}
+.empty .big { font-size: 46px; }
+.empty h2 { font-family: 'Brico', sans-serif; font-weight: 700; color: var(--ink); margin: 8px 0 6px; }
+.empty p { max-width: 400px; margin: 0 auto 16px; }
+.empty .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- FAB ---------- */
+.fab {
+  position: fixed;
+  right: 16px; bottom: calc(16px + var(--safe-b));
+  display: flex; flex-direction: column; gap: 9px; align-items: flex-end;
+  z-index: 30;
+}
+.fab button {
+  border: none; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.24);
+  display: flex; align-items: center; gap: 8px;
+}
+.fab .snap {
+  background: var(--accent); color: var(--accent-ink);
+  font-family: 'Brico', sans-serif; font-weight: 700; font-size: 16px;
+  padding: 15px 22px;
+}
+.fab .mini {
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 15px; font-size: 13.5px;
+}
+
+/* ---------- sheet / modal ---------- */
+dialog {
+  border: none; padding: 0; color: var(--ink); background: var(--surface);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop { background: rgba(10,14,19,.55); }
+dialog.sheet {
+  border-radius: 18px 18px 0 0;
+  width: 100%; max-width: 560px;
+  margin: auto auto 0;
+  max-height: 92vh;
+}
+@media (min-width: 620px) {
+  dialog.sheet { border-radius: 18px; margin: auto; max-height: 88vh; }
+}
+.sheet-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px 11px;
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--surface); z-index: 2;
+}
+.sheet-head h2 { font-family: 'Brico', sans-serif; font-weight: 700; font-size: 18px; margin: 0; flex: 1; }
+.sheet-body { padding: 14px 16px calc(18px + var(--safe-b)); overflow-y: auto; max-height: calc(92vh - 58px); }
+
+.hero {
+  width: 100%; aspect-ratio: 4 / 3;
+  border-radius: 12px; overflow: hidden;
+  background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero .swap {
+  position: absolute; right: 8px; bottom: 8px;
+  background: rgba(12,18,24,.72); color: #fff;
+  border: none; border-radius: 8px; padding: 7px 11px;
+  font-size: 12.5px; cursor: pointer;
+}
+
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 11px; }
+.field label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.field input, .field select, .field textarea {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 9px; padding: 9px 10px; width: 100%;
+}
+.field textarea { resize: vertical; min-height: 56px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+.salebox {
+  border: 1px solid var(--line); border-radius: 11px;
+  padding: 11px; margin-bottom: 11px; background: var(--surface-2);
+}
+.salebox.on { border-color: var(--sale); background: color-mix(in srgb, var(--sale) 12%, var(--surface)); }
+.salebox .row1 { display: flex; align-items: center; gap: 9px; }
+.salebox label.tog { font-weight: 600; cursor: pointer; }
+.salebox .more { display: none; margin-top: 10px; }
+.salebox.on .more { display: block; }
+.vlink {
+  display: inline-block; font-size: 13px; color: var(--denim);
+  text-decoration: none; border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 11px;
+}
+.vlink:hover { border-color: var(--denim); }
+
+.sheet-actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.sheet-actions .btn.danger { margin-right: auto; }
+
+.ai-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.ai-note { font-size: 12.5px; color: var(--muted); flex: 1; min-width: 140px; }
+
+/* ---------- outfit ---------- */
+.outfit { display: flex; flex-direction: column; gap: 9px; }
+.piece {
+  display: flex; align-items: center; gap: 11px;
+  border: 1px solid var(--line); border-radius: 11px; padding: 8px 11px; background: var(--bg);
+}
+.piece .th {
+  width: 50px; height: 62px; border-radius: 8px; overflow: hidden; flex: none;
+  background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 26px;
+}
+.piece .th img { width: 100%; height: 100%; object-fit: cover; }
+.piece b { font-family: 'Brico', sans-serif; display: block; }
+.piece span { color: var(--muted); font-size: 12.5px; }
+
+/* ---------- misc ---------- */
+.hint { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+.warn {
+  font-size: 12.5px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0; padding: 9px 11px; margin-bottom: 12px; color: var(--muted);
+  background: var(--surface-2);
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(88px + var(--safe-b));
+  transform: translateX(-50%);
+  background: var(--ink); color: var(--bg);
+  border-radius: 9px; padding: 10px 16px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60;
+  max-width: 88vw; text-align: center;
+}
+.toast.show { opacity: 1; }
+.prog {
+  height: 5px; border-radius: 3px; background: var(--surface-2);
+  overflow: hidden; margin: -6px 0 14px;
+}
+.prog i { display: block; height: 100%; background: var(--draft); width: 0; transition: width .25s; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 400px) { .two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -379,43 +406,57 @@ dialog::backdrop { background: rgba(15, 20, 26, .45); }
   <header class="top">
     <div>
       <h1>Everything <span class="tilt">I</span> Own</h1>
-      <p class="subtitle">Your closet &amp; possessions, catalogued. Spot what to keep, wear, or send to Vinted.</p>
+      <p class="tagline">Snap first. Sort later.</p>
     </div>
     <div class="top-actions">
-      <button class="btn" id="shuffleBtn" title="Pick me an outfit">🎲 Outfit</button>
-      <button class="btn" id="backupBtn" title="Backup and restore">Backup</button>
-      <button class="btn primary" id="addBtn">+ Add item</button>
+      <button class="iconbtn" id="outfitBtn" title="Pick me an outfit" aria-label="Pick me an outfit">🎲</button>
+      <button class="iconbtn" id="settingsBtn" title="Settings and backup" aria-label="Settings and backup">⚙️</button>
     </div>
   </header>
 
   <div class="stats" id="stats"></div>
+  <div id="triage"></div>
 
   <div class="toolbar">
-    <div class="chips" id="chips"></div>
     <div class="searchrow">
-      <input type="search" id="search" placeholder="Search names, brands, colours, notes…" aria-label="Search items">
+      <input type="search" id="search" placeholder="Search name, brand, colour…" aria-label="Search items">
       <select id="sort" aria-label="Sort items">
-        <option value="new">Newest first</option>
+        <option value="new">Newest</option>
         <option value="az">A → Z</option>
-        <option value="value">Highest value</option>
-        <option value="cond">Best condition</option>
+        <option value="value">Value</option>
+        <option value="cond">Condition</option>
       </select>
     </div>
+    <div class="chips" id="chips"></div>
   </div>
 
   <div id="content"></div>
 </div>
 
-<dialog id="editor">
-  <div class="modal-head">
-    <h2 id="editorTitle">Add item</h2>
-    <button class="btn quiet" data-close="editor" aria-label="Close">✕</button>
+<div class="fab">
+  <button class="mini" id="galleryBtn">🖼️ From photos</button>
+  <button class="snap" id="snapBtn">📷 Snap</button>
+</div>
+
+<input type="file" id="camIn" accept="image/*" capture="environment" multiple hidden>
+<input type="file" id="galIn" accept="image/*" multiple hidden>
+<input type="file" id="swapIn" accept="image/*" hidden>
+<input type="file" id="restoreIn" accept="application/json,.json" hidden>
+
+<dialog class="sheet" id="itemSheet">
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Item</h2>
+    <span id="sheetCount" class="hint" style="margin:0"></span>
+    <button class="iconbtn" data-close="itemSheet" aria-label="Close">✕</button>
   </div>
-  <div class="modal-body">
+  <div class="sheet-body">
+    <div class="hero" id="hero"></div>
+    <div class="ai-row" id="aiRow"></div>
+
     <form id="itemForm">
       <div class="field">
-        <label for="f-name">Name *</label>
-        <input id="f-name" required placeholder="e.g. Black leather Chelsea boots">
+        <label for="f-name">Name</label>
+        <input id="f-name" placeholder="e.g. Black wool overcoat">
       </div>
       <div class="two">
         <div class="field">
@@ -424,117 +465,119 @@ dialog::backdrop { background: rgba(15, 20, 26, .45); }
         </div>
         <div class="field">
           <label for="f-brand">Brand</label>
-          <input id="f-brand" placeholder="e.g. Dr. Martens">
+          <input id="f-brand" placeholder="Uniqlo…">
         </div>
       </div>
       <div class="two">
         <div class="field">
           <label for="f-size">Size</label>
-          <input id="f-size" placeholder="M / EU 42 / 32W…">
+          <input id="f-size" placeholder="M / EU 42">
         </div>
         <div class="field">
           <label for="f-color">Colour</label>
-          <input id="f-color" placeholder="e.g. forest green">
+          <input id="f-color" placeholder="forest green">
         </div>
       </div>
       <div class="two">
         <div class="field">
           <label for="f-cond">Condition</label>
-          <select id="f-cond">
-            <option>New with tags</option>
-            <option>Excellent</option>
-            <option selected>Good</option>
-            <option>Worn in</option>
-            <option>Well-loved</option>
-          </select>
+          <select id="f-cond"></select>
         </div>
         <div class="field">
-          <label for="f-value">Estimated value</label>
-          <input id="f-value" type="number" min="0" step="0.01" placeholder="0.00">
+          <label for="f-value">Value</label>
+          <input id="f-value" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
         </div>
       </div>
-      <div class="field">
-        <label>Photo</label>
-        <div class="photo-drop">
-          <div class="thumb" id="photoThumb">📷</div>
-          <div>
-            <input type="file" id="f-photo" accept="image/*">
-            <button type="button" class="btn quiet" id="clearPhoto" hidden>Remove photo</button>
-          </div>
-        </div>
-      </div>
-      <div class="sale-box" id="saleBox">
-        <div class="toggle-row">
+
+      <div class="salebox" id="saleBox">
+        <div class="row1">
           <input type="checkbox" id="f-sale">
-          <label for="f-sale">✨ Up for sale</label>
+          <label class="tog" for="f-sale">✨ Up for sale</label>
         </div>
-        <div class="sale-fields">
+        <div class="more">
           <div class="field">
             <label for="f-ask">Asking price</label>
-            <input id="f-ask" type="number" min="0" step="0.01" placeholder="0.00">
+            <input id="f-ask" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
           </div>
-          <a class="vinted-link" id="vintedCheck" target="_blank" rel="noopener">Check going prices on Vinted ↗</a>
+          <a class="vlink" id="vlink" target="_blank" rel="noopener">Price-check on Vinted ↗</a>
         </div>
       </div>
+
       <div class="field">
         <label for="f-notes">Notes</label>
-        <textarea id="f-notes" placeholder="Where you got it, fit notes, flaws to mention when selling…"></textarea>
+        <textarea id="f-notes" placeholder="Flaws, where you got it, fit…"></textarea>
       </div>
-      <div class="modal-actions">
-        <button type="button" class="btn danger" id="deleteBtn" hidden>Delete</button>
-        <button type="button" class="btn" data-close="editor">Cancel</button>
-        <button type="submit" class="btn primary" id="saveBtn">Save item</button>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn danger" id="deleteBtn">Delete</button>
+        <button type="button" class="btn" id="nextBtn" hidden>Save &amp; next →</button>
+        <button type="submit" class="btn primary">Save</button>
       </div>
     </form>
   </div>
 </dialog>
 
-<dialog id="outfitModal">
-  <div class="modal-head">
+<dialog class="sheet" id="outfitSheet">
+  <div class="sheet-head">
     <h2>Today's outfit</h2>
-    <button class="btn quiet" data-close="outfitModal" aria-label="Close">✕</button>
+    <button class="iconbtn" data-close="outfitSheet" aria-label="Close">✕</button>
   </div>
-  <div class="modal-body">
+  <div class="sheet-body">
     <div class="outfit" id="outfitBody"></div>
-    <div class="modal-actions">
-      <button class="btn" id="reshuffle">🎲 Shuffle again</button>
+    <div class="sheet-actions" style="justify-content:flex-end">
+      <button class="btn" id="reshuffle">🎲 Again</button>
     </div>
   </div>
 </dialog>
 
-<dialog id="backupModal">
-  <div class="modal-head">
-    <h2>Backup &amp; restore</h2>
-    <button class="btn quiet" data-close="backupModal" aria-label="Close">✕</button>
+<dialog class="sheet" id="setSheet">
+  <div class="sheet-head">
+    <h2>Settings &amp; backup</h2>
+    <button class="iconbtn" data-close="setSheet" aria-label="Close">✕</button>
   </div>
-  <div class="modal-body">
-    <p class="hint">Everything is stored in this browser. Copy the text below somewhere safe as a backup, or paste a backup here and hit Restore.</p>
-    <textarea class="backup-area" id="backupArea" spellcheck="false"></textarea>
-    <div class="field" style="margin-top:12px">
-      <label for="vintedSite">Vinted site for price checks</label>
-      <select id="vintedSite">
-        <option value="co.uk">vinted.co.uk</option>
-        <option value="com">vinted.com</option>
-        <option value="fr">vinted.fr</option>
-        <option value="de">vinted.de</option>
-        <option value="es">vinted.es</option>
-        <option value="it">vinted.it</option>
-        <option value="nl">vinted.nl</option>
-        <option value="pl">vinted.pl</option>
-      </select>
+  <div class="sheet-body">
+    <div class="two">
+      <div class="field">
+        <label for="vintedSite">Vinted site</label>
+        <select id="vintedSite">
+          <option value="co.uk">vinted.co.uk</option>
+          <option value="com">vinted.com</option>
+          <option value="fr">vinted.fr</option>
+          <option value="de">vinted.de</option>
+          <option value="es">vinted.es</option>
+          <option value="it">vinted.it</option>
+          <option value="nl">vinted.nl</option>
+          <option value="pl">vinted.pl</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option>£</option><option>€</option><option>$</option><option>zł</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Brico',sans-serif;font-size:15px;margin:18px 0 6px">✨ AI photo reading</h3>
+    <p class="hint">Optional. With an Anthropic API key, the app reads a photo and fills in the name, category, brand, colour, condition and a rough value — so you only check its work.</p>
+    <div class="warn">
+      Your key is kept in <b>this browser only</b> — never in the site's code, never sent anywhere but Anthropic. Anyone who can use this device can read it, so don't add one on a shared computer, and use a key you can revoke.
     </div>
     <div class="field">
-      <label for="currency">Currency symbol</label>
-      <select id="currency">
-        <option>£</option>
-        <option>€</option>
-        <option>$</option>
-        <option>zł</option>
-      </select>
+      <label for="apiKey">Anthropic API key</label>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
     </div>
-    <div class="modal-actions">
-      <button class="btn" id="copyBackup">Copy backup</button>
-      <button class="btn primary" id="restoreBackup">Restore from pasted text</button>
+    <div class="sheet-actions" style="justify-content:flex-start;margin-bottom:6px">
+      <button class="btn" id="saveKey">Save key</button>
+      <button class="btn quiet" id="clearKey">Remove key</button>
+    </div>
+    <p class="hint">Get one at console.anthropic.com → API keys. Roughly a penny or two per photo.</p>
+
+    <h3 style="font-family:'Brico',sans-serif;font-size:15px;margin:18px 0 6px">Backup</h3>
+    <p class="hint">Your inventory lives in this browser only. Download a backup to keep it safe or move it to another device — photos included.</p>
+    <div class="sheet-actions" style="justify-content:flex-start">
+      <button class="btn" id="backupBtn">⬇︎ Download backup</button>
+      <button class="btn" id="restoreBtn">⬆︎ Restore</button>
     </div>
   </div>
 </dialog>
@@ -544,227 +587,431 @@ dialog::backdrop { background: rgba(15, 20, 26, .45); }
 <script>
 "use strict";
 
-/* ---------- constants ---------- */
+/* ================= constants ================= */
 const CATS = [
-  { id: "tops",    label: "Tops",        emoji: "👕", clothes: true, slot: "top" },
-  { id: "bottoms", label: "Bottoms",     emoji: "👖", clothes: true, slot: "bottom" },
-  { id: "dresses", label: "Dresses",     emoji: "👗", clothes: true, slot: "top" },
-  { id: "outerwear", label: "Outerwear", emoji: "🧥", clothes: true, slot: "outer" },
-  { id: "shoes",   label: "Shoes",       emoji: "👟", clothes: true, slot: "shoes" },
-  { id: "accessories", label: "Accessories", emoji: "🧢", clothes: true, slot: "extra" },
-  { id: "tech",    label: "Tech",        emoji: "🎧", clothes: false },
-  { id: "books",   label: "Books & media", emoji: "📚", clothes: false },
-  { id: "home",    label: "Home",        emoji: "🪴", clothes: false },
-  { id: "hobby",   label: "Hobby & sport", emoji: "🛹", clothes: false },
-  { id: "other",   label: "Other",       emoji: "📦", clothes: false }
+  { id:"tops",        label:"Tops",          emoji:"👕", clothes:true,  slot:"top" },
+  { id:"bottoms",     label:"Bottoms",       emoji:"👖", clothes:true,  slot:"bottom" },
+  { id:"dresses",     label:"Dresses",       emoji:"👗", clothes:true,  slot:"top" },
+  { id:"outerwear",   label:"Outerwear",     emoji:"🧥", clothes:true,  slot:"outer" },
+  { id:"knitwear",    label:"Knitwear",      emoji:"🧶", clothes:true,  slot:"top" },
+  { id:"shoes",       label:"Shoes",         emoji:"👟", clothes:true,  slot:"shoes" },
+  { id:"bags",        label:"Bags",          emoji:"👜", clothes:true,  slot:"extra" },
+  { id:"accessories", label:"Accessories",   emoji:"🧢", clothes:true,  slot:"extra" },
+  { id:"jewellery",   label:"Jewellery",     emoji:"💍", clothes:true,  slot:"extra" },
+  { id:"tech",        label:"Tech",          emoji:"🎧", clothes:false },
+  { id:"books",       label:"Books & media", emoji:"📚", clothes:false },
+  { id:"home",        label:"Home",          emoji:"🪴", clothes:false },
+  { id:"hobby",       label:"Hobby & sport", emoji:"🛹", clothes:false },
+  { id:"other",       label:"Other",         emoji:"📦", clothes:false }
 ];
-const COND_RANK = { "New with tags": 0, "Excellent": 1, "Good": 2, "Worn in": 3, "Well-loved": 4 };
-const ITEMS_KEY = "eio.items.v1";
-const SETTINGS_KEY = "eio.settings.v1";
+const CONDS = ["New with tags", "Excellent", "Good", "Worn in", "Well-loved"];
+const CONDR = Object.fromEntries(CONDS.map((c, i) => [c, i]));
+const SETTINGS_KEY = "eio.settings.v2";
+const KEY_KEY = "eio.anthropic.key";
+const OLD_ITEMS = "eio.items.v1";
 
-/* ---------- state ---------- */
-let items = load(ITEMS_KEY, []);
+/* ================= state ================= */
+let items = [];
 let settings = Object.assign({ vinted: "co.uk", currency: "£" }, load(SETTINGS_KEY, {}));
-let filter = "all";      // all | clothes | sale | <catId>
-let query = "";
-let sortBy = "new";
-let editingId = null;
-let pendingPhoto = null; // data URI staged in the editor
+let filter = "all", query = "", sortBy = "new";
+let openId = null, queue = [], queueIdx = -1;
+const urls = new Map();
+const busy = new Set();
 
-function load(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch { return fallback; }
-}
-function saveItems() { localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); }
+function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
 function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
 
-/* ---------- helpers ---------- */
-const $ = (sel) => document.querySelector(sel);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* ================= IndexedDB ================= */
+let db;
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("eio", 1);
+    r.onupgradeneeded = () => {
+      if (!r.result.objectStoreNames.contains("items")) r.result.createObjectStore("items", { keyPath: "id" });
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function store(mode) { return db.transaction("items", mode).objectStore("items"); }
+function idbAll() {
+  return new Promise((res, rej) => { const r = store("readonly").getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); });
+}
+function idbPut(item) {
+  return new Promise((res, rej) => { const r = store("readwrite").put(item); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
+}
+function idbDel(id) {
+  return new Promise((res, rej) => { const r = store("readwrite").delete(id); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
+}
+
+/* ================= helpers ================= */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const cat = (id) => CATS.find(c => c.id === id) || CATS[CATS.length - 1];
-const money = (n) => settings.currency + (Number(n) || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const money = (n) => settings.currency + (Number(n) || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const getKey = () => localStorage.getItem(KEY_KEY) || "";
 
-function vintedUrl(item) {
-  const q = encodeURIComponent([item.brand, item.name].filter(Boolean).join(" ").trim());
-  return `https://www.vinted.${settings.vinted}/catalog?search_text=${q}`;
+function photoURL(item) {
+  if (!item.photo) return null;
+  if (!urls.has(item.id)) urls.set(item.id, URL.createObjectURL(item.photo));
+  return urls.get(item.id);
 }
-function colorDot(value) {
-  if (!value) return "";
-  const v = value.trim().toLowerCase().replace(/\s+/g, "");
-  if (CSS.supports("color", v)) return `<span class="dot" style="background:${v}"></span>`;
-  return "";
+function dropURL(id) {
+  if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
 }
-function toast(msg) {
+function vintedUrl(o) {
+  const q = (o.vintedSearch || [o.brand, o.name].filter(Boolean).join(" ")).trim();
+  return `https://www.vinted.${settings.vinted}/catalog?search_text=${encodeURIComponent(q)}`;
+}
+function toast(msg, ms = 2400) {
   const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
+  t.textContent = msg; t.classList.add("show");
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  toast._t = setTimeout(() => t.classList.remove("show"), ms);
 }
 
-/* ---------- rendering ---------- */
-function currentList() {
-  let list = items.slice();
-  if (filter === "clothes") list = list.filter(i => cat(i.cat).clothes);
-  else if (filter === "sale") list = list.filter(i => i.forSale);
-  else if (filter !== "all") list = list.filter(i => i.cat === filter);
+function resize(file, max, quality = 0.82) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("encode failed")), "image/jpeg", quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("not an image")); };
+    img.src = url;
+  });
+}
+function blobToB64(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]);
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+function b64ToBlob(b64, type = "image/jpeg") {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let n = 0; n < bin.length; n++) arr[n] = bin.charCodeAt(n);
+  return new Blob([arr], { type });
+}
+
+/* ================= capture ================= */
+async function addPhotos(files) {
+  const list = Array.from(files).filter(f => f.type.startsWith("image/"));
+  if (!list.length) return;
+  toast(`Saving ${list.length} photo${list.length === 1 ? "" : "s"}…`, 60000);
+  let ok = 0;
+  for (const f of list) {
+    try {
+      const blob = await resize(f, 1200);
+      const item = {
+        id: crypto.randomUUID(), added: Date.now(), draft: true,
+        name: "", cat: "", brand: "", size: "", color: "",
+        condition: "Good", value: "", forSale: false, ask: "",
+        notes: "", vintedSearch: "", photo: blob
+      };
+      await idbPut(item);
+      items.unshift(item);
+      ok++;
+    } catch { /* skip unreadable file */ }
+  }
+  render();
+  toast(ok ? `${ok} added — tap one to fill in details` : "Couldn't read those files");
+  if (ok && getKey()) identifyAll();
+}
+
+/* ================= AI ================= */
+const SCHEMA = {
+  type: "object",
+  properties: {
+    name:            { type: "string" },
+    category:        { type: "string", enum: CATS.map(c => c.id) },
+    brand:           { type: "string" },
+    colour:          { type: "string" },
+    size:            { type: "string" },
+    condition:       { type: "string", enum: CONDS },
+    estimated_value: { type: "number" },
+    vinted_search:   { type: "string" },
+    notes:           { type: "string" }
+  },
+  required: ["name","category","brand","colour","size","condition","estimated_value","vinted_search","notes"],
+  additionalProperties: false
+};
+
+async function identify(item) {
+  const key = getKey();
+  if (!key) throw new Error("Add an API key in Settings first");
+  if (!item.photo) throw new Error("This item has no photo");
+
+  const small = await resize(item.photo, 1000, 0.8);
+  const data = await blobToB64(small);
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-api-key": key,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true"
+    },
+    body: JSON.stringify({
+      model: "claude-opus-5",
+      max_tokens: 6000,
+      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+      system:
+        "You catalogue a person's own clothes and possessions from a photo, for their personal inventory. " +
+        "Describe only what you can actually see. Write the name the way an owner would label it — colour, material, garment type, e.g. 'navy wool crew-neck jumper'. " +
+        "Leave brand, size or notes as an empty string when they are not legible; never invent a brand. " +
+        "estimated_value is a realistic second-hand resale figure in " + settings.currency + " (0 if you genuinely cannot tell). " +
+        "vinted_search is a short phrase someone would type into Vinted to find comparable listings. " +
+        "notes is one short line: material, visible flaws, or anything worth mentioning when selling.",
+      messages: [{
+        role: "user",
+        content: [
+          { type: "image", source: { type: "base64", media_type: "image/jpeg", data } },
+          { type: "text", text: "Catalogue this item." }
+        ]
+      }]
+    })
+  });
+
+  if (!res.ok) {
+    let detail = "";
+    try { detail = (await res.json())?.error?.message || ""; } catch {}
+    if (res.status === 401) throw new Error("Key rejected — check it in Settings");
+    if (res.status === 429) throw new Error("Rate limited — try again shortly");
+    throw new Error(detail || `API error ${res.status}`);
+  }
+
+  const body = await res.json();
+  if (body.stop_reason === "refusal") throw new Error("Claude declined this image");
+  const text = (body.content || []).find(b => b.type === "text")?.text;
+  if (!text) throw new Error("Empty response");
+
+  const g = JSON.parse(text);
+  Object.assign(item, {
+    name: g.name || item.name,
+    cat: CATS.some(c => c.id === g.category) ? g.category : (item.cat || "other"),
+    brand: g.brand || item.brand,
+    color: g.colour || item.color,
+    size: g.size || item.size,
+    condition: CONDS.includes(g.condition) ? g.condition : item.condition,
+    value: Number(g.estimated_value) > 0 ? Number(g.estimated_value) : item.value,
+    vintedSearch: g.vinted_search || "",
+    notes: g.notes || item.notes,
+    draft: false
+  });
+  await idbPut(item);
+  return item;
+}
+
+async function identifyAll() {
+  if (!getKey()) { toast("Add an API key in Settings first"); return; }
+  const todo = items.filter(i => i.draft && i.photo && !busy.has(i.id));
+  if (!todo.length) { toast("Nothing waiting"); return; }
+
+  let done = 0, failed = 0, lastErr = "", stop = false;
+  for (const item of todo) {
+    busy.add(item.id);
+    render();
+    const bar = document.createElement("div");
+    bar.className = "prog";
+    bar.innerHTML = `<i style="width:${(done / todo.length) * 100}%"></i>`;
+    $("#triage").appendChild(bar);
+    try { await identify(item); }
+    catch (e) { failed++; lastErr = e.message || String(e); if (lastErr.includes("Key rejected")) stop = true; }
+    busy.delete(item.id);
+    done++;
+    render();
+    if (stop) break;
+  }
+  render();
+  if (failed && failed === done) toast(lastErr || "Couldn't read those photos", 4500);
+  else if (failed) toast(`Read ${done - failed} of ${done} — ${failed} failed`, 4500);
+  else toast(`Read all ${done} — check them over ✨`, 3600);
+}
+
+/* ================= rendering ================= */
+function listed() {
+  let l = items.slice();
+  if (filter === "clothes") l = l.filter(i => i.cat && cat(i.cat).clothes);
+  else if (filter === "sale") l = l.filter(i => i.forSale);
+  else if (filter === "draft") l = l.filter(i => i.draft);
+  else if (filter !== "all") l = l.filter(i => i.cat === filter);
   if (query) {
     const q = query.toLowerCase();
-    list = list.filter(i =>
-      [i.name, i.brand, i.color, i.size, i.notes, cat(i.cat).label]
-        .some(v => (v || "").toLowerCase().includes(q)));
+    l = l.filter(i => [i.name, i.brand, i.color, i.size, i.notes, i.cat ? cat(i.cat).label : ""]
+      .some(v => (v || "").toLowerCase().includes(q)));
   }
-  const sorters = {
-    new: (a, b) => b.added - a.added,
-    az: (a, b) => a.name.localeCompare(b.name),
+  const s = {
+    new:   (a, b) => b.added - a.added,
+    az:    (a, b) => (a.name || "~").localeCompare(b.name || "~"),
     value: (a, b) => (Number(b.value) || 0) - (Number(a.value) || 0),
-    cond: (a, b) => (COND_RANK[a.condition] ?? 9) - (COND_RANK[b.condition] ?? 9)
+    cond:  (a, b) => (CONDR[a.condition] ?? 9) - (CONDR[b.condition] ?? 9)
   };
-  return list.sort(sorters[sortBy] || sorters.new);
+  return l.sort(s[sortBy] || s.new);
 }
 
 function renderStats() {
-  const clothes = items.filter(i => cat(i.cat).clothes).length;
-  const value = items.reduce((s, i) => s + (Number(i.value) || 0), 0);
+  const clothes = items.filter(i => i.cat && cat(i.cat).clothes).length;
+  const worth = items.reduce((s, i) => s + (Number(i.value) || 0), 0);
   const sale = items.filter(i => i.forSale);
-  const earnings = sale.reduce((s, i) => s + (Number(i.ask) || Number(i.value) || 0), 0);
+  const pot = sale.reduce((s, i) => s + (Number(i.ask) || Number(i.value) || 0), 0);
   $("#stats").innerHTML = `
     <div class="stat"><b>${items.length}</b><span>items</span></div>
-    <div class="stat"><b>${clothes}</b><span>in the closet</span></div>
-    <div class="stat"><b>${money(value)}</b><span>estimated worth</span></div>
-    <div class="stat sale"><b>${money(earnings)}</b><span>${sale.length} for sale · potential</span></div>`;
+    <div class="stat"><b>${clothes}</b><span>clothes</span></div>
+    <div class="stat money"><b>${money(worth)}</b><span>worth</span></div>
+    <div class="stat money"><b>${money(pot)}</b><span>${sale.length} to sell</span></div>`;
+}
+
+function renderTriage() {
+  const drafts = items.filter(i => i.draft).length;
+  const el = $("#triage");
+  if (!drafts) { el.innerHTML = ""; return; }
+  const hasKey = !!getKey();
+  el.innerHTML = `
+    <div class="triage">
+      <div class="t-txt">
+        <b>${drafts} photo${drafts === 1 ? "" : "s"} waiting</b>
+        <small>${hasKey ? "Let AI fill them in, or do it yourself." : "Fill them in yourself, or switch on AI."}</small>
+      </div>
+      ${hasKey
+        ? `<button class="btn magic" id="aiAll">✨ Read all</button>`
+        : `<button class="btn" id="setupAi">✨ Set up AI</button>`}
+      <button class="btn" id="reviewBtn">Review →</button>
+    </div>`;
+  const a = $("#aiAll"); if (a) a.addEventListener("click", identifyAll);
+  const s = $("#setupAi"); if (s) s.addEventListener("click", () => $("#setSheet").showModal());
+  $("#reviewBtn").addEventListener("click", startReview);
 }
 
 function renderChips() {
-  const usedCats = new Set(items.map(i => i.cat));
-  const base = [
-    { id: "all", label: "All" },
-    { id: "clothes", label: "👚 Clothes" },
-    { id: "sale", label: "✨ For sale", cls: "sale-chip" }
-  ];
-  const catChips = CATS.filter(c => usedCats.has(c.id)).map(c => ({ id: c.id, label: `${c.emoji} ${c.label}` }));
-  $("#chips").innerHTML = [...base, ...catChips].map(c =>
-    `<button class="chip ${c.cls || ""} ${filter === c.id ? "on" : ""}" data-filter="${c.id}">${c.label}</button>`
-  ).join("");
+  const used = new Set(items.map(i => i.cat).filter(Boolean));
+  const drafts = items.filter(i => i.draft).length;
+  const base = [{ id: "all", label: "All" }];
+  if (drafts) base.push({ id: "draft", label: "◍ Needs details", cls: "c-draft" });
+  base.push({ id: "clothes", label: "👚 Clothes" }, { id: "sale", label: "✨ For sale", cls: "c-sale" });
+  const cs = CATS.filter(c => used.has(c.id)).map(c => ({ id: c.id, label: `${c.emoji} ${c.label}` }));
+  $("#chips").innerHTML = [...base, ...cs]
+    .map(c => `<button class="chip ${c.cls || ""} ${filter === c.id ? "on" : ""}" data-f="${c.id}">${c.label}</button>`)
+    .join("");
 }
 
-function cardHtml(i) {
-  const c = cat(i.cat);
-  const pic = i.photo
-    ? `<img src="${i.photo}" alt="" loading="lazy">`
-    : `<span aria-hidden="true">${c.emoji}</span>`;
-  const meta = [esc(i.brand), esc(i.size)].filter(Boolean).join(" · ");
-  const val = (Number(i.forSale ? (i.ask || i.value) : i.value) || 0);
+function tileHtml(i) {
+  const c = i.cat ? cat(i.cat) : null;
+  const url = photoURL(i);
+  const inner = url
+    ? `<img src="${url}" alt="" loading="lazy">`
+    : `<div class="ph">${c ? c.emoji : "📦"}</div>`;
+  const price = Number(i.forSale ? (i.ask || i.value) : i.value) || 0;
+  const sub = [esc(i.brand), c ? c.label : ""].filter(Boolean).join(" · ");
   return `
-  <article class="card" data-id="${i.id}" tabindex="0" role="button" aria-label="Edit ${esc(i.name)}">
-    ${i.forSale ? `<span class="sale-tag">For sale</span>` : ""}
-    <div class="pic">${pic}</div>
-    <div class="body">
-      <div class="name">${esc(i.name)}</div>
-      <div class="meta">${colorDot(i.color)}${meta || "&nbsp;"}</div>
-      <div class="foot">
-        <span class="pill">${esc(i.condition)}</span>
-        ${val ? `<span class="price">${money(val)}</span>` : ""}
-      </div>
-      ${i.forSale ? `<div class="foot"><a class="vinted-link" href="${vintedUrl(i)}" target="_blank" rel="noopener" data-stop>Price-check on Vinted ↗</a></div>` : ""}
+  <article class="tile ${busy.has(i.id) ? "busy" : ""}" data-id="${i.id}" tabindex="0" role="button"
+           aria-label="${esc(i.name || "Untitled item")}">
+    ${inner}
+    ${i.draft ? `<span class="badge draft">Needs details</span>` : ""}
+    ${i.forSale ? `<span class="badge sale">For sale</span>` : ""}
+    <div class="cap">
+      <div class="nm">${esc(i.name || "Untitled item")}</div>
+      <div class="sub">${sub || "&nbsp;"}${price ? `<span class="pr">· ${money(price)}</span>` : ""}</div>
     </div>
-    <div class="cat-strip">${c.emoji} ${c.label}</div>
   </article>`;
 }
 
 function render() {
-  renderStats();
-  renderChips();
-  const list = currentList();
-  const content = $("#content");
+  renderStats(); renderTriage(); renderChips();
+  const el = $("#content");
   if (!items.length) {
-    content.innerHTML = `
+    el.innerHTML = `
       <div class="empty">
-        <div class="big">🧥📦</div>
-        <h2>Nothing catalogued yet</h2>
-        <p>Add your first item, or load a few sample items to see how your collection will look.</p>
-        <div class="row">
-          <button class="btn primary" id="emptyAdd">+ Add my first item</button>
-          <button class="btn" id="loadSamples">Load sample items</button>
-        </div>
+        <div class="big">📷</div>
+        <h2>Start with a photo</h2>
+        <p>Point the camera at a rail, a shelf, or one thing at a time. Fill in details whenever you feel like it — or let AI do it.</p>
+        <div class="row"><button class="btn primary" id="emptySnap">📷 Take the first photo</button></div>
       </div>`;
-    $("#emptyAdd").addEventListener("click", () => openEditor(null));
-    $("#loadSamples").addEventListener("click", loadSamples);
+    $("#emptySnap").addEventListener("click", () => $("#camIn").click());
     return;
   }
-  if (!list.length) {
-    content.innerHTML = `<div class="empty"><div class="big">🔍</div><h2>No matches</h2><p>Nothing fits that filter or search. Try clearing it.</p></div>`;
-    return;
-  }
-  if (filter === "sale") {
-    const total = list.reduce((s, i) => s + (Number(i.ask) || Number(i.value) || 0), 0);
-    content.innerHTML = `
-      <div class="section-label">Ready to list · ${list.length} item${list.length === 1 ? "" : "s"} · potential ${money(total)}</div>
-      <div class="grid">${list.map(cardHtml).join("")}</div>`;
-  } else {
-    content.innerHTML = `<div class="grid">${list.map(cardHtml).join("")}</div>`;
-  }
+  const l = listed();
+  el.innerHTML = l.length
+    ? `<div class="grid">${l.map(tileHtml).join("")}</div>`
+    : `<div class="empty"><div class="big">🔍</div><h2>Nothing here</h2><p>No items match that filter or search.</p></div>`;
 }
 
-/* ---------- editor ---------- */
-function openEditor(id) {
-  editingId = id;
-  const item = items.find(i => i.id === id);
-  pendingPhoto = item ? item.photo || null : null;
-  $("#editorTitle").textContent = item ? "Edit item" : "Add item";
-  $("#saveBtn").textContent = item ? "Save changes" : "Add to inventory";
-  $("#deleteBtn").hidden = !item;
-  $("#f-cat").innerHTML = CATS.map(c => `<option value="${c.id}">${c.emoji} ${c.label}</option>`).join("");
-  $("#f-name").value = item?.name || "";
-  $("#f-cat").value = item?.cat || "tops";
-  $("#f-brand").value = item?.brand || "";
-  $("#f-size").value = item?.size || "";
-  $("#f-color").value = item?.color || "";
-  $("#f-cond").value = item?.condition || "Good";
-  $("#f-value").value = item?.value ?? "";
-  $("#f-sale").checked = !!item?.forSale;
-  $("#f-ask").value = item?.ask ?? "";
-  $("#f-notes").value = item?.notes || "";
-  $("#f-photo").value = "";
-  syncSaleBox();
-  syncPhotoThumb();
-  $("#editor").showModal();
-  $("#f-name").focus();
+/* ================= item sheet ================= */
+function fillSelects() {
+  $("#f-cat").innerHTML = `<option value="">— pick —</option>` +
+    CATS.map(c => `<option value="${c.id}">${c.emoji} ${c.label}</option>`).join("");
+  $("#f-cond").innerHTML = CONDS.map(c => `<option>${c}</option>`).join("");
 }
 
-function syncSaleBox() {
+function openItem(id) {
+  const i = items.find(x => x.id === id);
+  if (!i) return;
+  openId = id;
+  const url = photoURL(i);
+  $("#hero").innerHTML =
+    (url ? `<img src="${url}" alt="">` : `<span>${i.cat ? cat(i.cat).emoji : "📦"}</span>`) +
+    `<button type="button" class="swap" id="swapBtn">${url ? "Replace photo" : "Add photo"}</button>`;
+  $("#swapBtn").addEventListener("click", () => $("#swapIn").click());
+
+  $("#sheetTitle").textContent = i.draft ? "New item" : "Edit item";
+  $("#sheetCount").textContent = queueIdx >= 0 ? `${queueIdx + 1} / ${queue.length}` : "";
+  $("#nextBtn").hidden = queueIdx < 0 || queueIdx >= queue.length - 1;
+
+  $("#f-name").value = i.name || "";
+  $("#f-cat").value = i.cat || "";
+  $("#f-brand").value = i.brand || "";
+  $("#f-size").value = i.size || "";
+  $("#f-color").value = i.color || "";
+  $("#f-cond").value = i.condition || "Good";
+  $("#f-value").value = i.value ?? "";
+  $("#f-sale").checked = !!i.forSale;
+  $("#f-ask").value = i.ask ?? "";
+  $("#f-notes").value = i.notes || "";
+  syncSale();
+
+  const hasKey = !!getKey();
+  $("#aiRow").innerHTML = i.photo
+    ? (hasKey
+        ? `<button type="button" class="btn magic" id="aiOne">✨ Read this photo</button>
+           <span class="ai-note">Claude fills the fields in from the picture — you check them.</span>`
+        : `<button type="button" class="btn" id="aiSetup">✨ Set up AI reading</button>
+           <span class="ai-note">Optional — fills these fields in from the photo.</span>`)
+    : "";
+  const one = $("#aiOne");
+  if (one) one.addEventListener("click", async () => {
+    one.disabled = true; one.textContent = "✨ Reading…";
+    try { await identify(i); openItem(i.id); render(); toast("Filled in — check it over"); }
+    catch (e) { toast(e.message || "Couldn't read it", 4500); one.disabled = false; one.textContent = "✨ Read this photo"; }
+  });
+  const st = $("#aiSetup");
+  if (st) st.addEventListener("click", () => { $("#itemSheet").close(); $("#setSheet").showModal(); });
+
+  if (!$("#itemSheet").open) $("#itemSheet").showModal();
+}
+
+function syncSale() {
   const on = $("#f-sale").checked;
   $("#saleBox").classList.toggle("on", on);
-  const fake = { name: $("#f-name").value, brand: $("#f-brand").value };
-  $("#vintedCheck").href = vintedUrl(fake);
-}
-function syncPhotoThumb() {
-  const t = $("#photoThumb");
-  t.innerHTML = pendingPhoto ? `<img src="${pendingPhoto}" alt="Item photo">` : "📷";
-  $("#clearPhoto").hidden = !pendingPhoto;
+  $("#vlink").href = vintedUrl({
+    brand: $("#f-brand").value,
+    name: $("#f-name").value,
+    vintedSearch: items.find(i => i.id === openId)?.vintedSearch
+  });
 }
 
-function readPhoto(file) {
-  const img = new Image();
-  const url = URL.createObjectURL(file);
-  img.onload = () => {
-    const max = 700;
-    const scale = Math.min(1, max / Math.max(img.width, img.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.width * scale);
-    canvas.height = Math.round(img.height * scale);
-    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-    pendingPhoto = canvas.toDataURL("image/jpeg", 0.8);
-    URL.revokeObjectURL(url);
-    syncPhotoThumb();
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); toast("Couldn't read that image"); };
-  img.src = url;
-}
-
-function submitItem(e) {
-  e.preventDefault();
-  const data = {
+async function saveOpen() {
+  const i = items.find(x => x.id === openId);
+  if (!i) return;
+  Object.assign(i, {
     name: $("#f-name").value.trim(),
     cat: $("#f-cat").value,
     brand: $("#f-brand").value.trim(),
@@ -775,156 +1022,214 @@ function submitItem(e) {
     forSale: $("#f-sale").checked,
     ask: $("#f-ask").value === "" ? "" : Number($("#f-ask").value),
     notes: $("#f-notes").value.trim(),
-    photo: pendingPhoto || ""
-  };
-  if (!data.name) return;
-  if (editingId) {
-    const idx = items.findIndex(i => i.id === editingId);
-    items[idx] = Object.assign({}, items[idx], data);
-    toast("Saved ✓");
-  } else {
-    items.unshift(Object.assign({ id: crypto.randomUUID(), added: Date.now() }, data));
-    toast("Added to your inventory ✓");
-  }
-  try { saveItems(); }
-  catch { toast("Storage is full — try removing some photos"); }
-  $("#editor").close();
+    draft: false
+  });
+  await idbPut(i);
   render();
 }
 
-function deleteItem() {
-  const item = items.find(i => i.id === editingId);
-  if (!item) return;
-  if (!confirm(`Delete “${item.name}” from your inventory?`)) return;
-  items = items.filter(i => i.id !== editingId);
-  saveItems();
-  $("#editor").close();
-  toast("Deleted");
-  render();
+function startReview() {
+  queue = items.filter(i => i.draft).map(i => i.id);
+  if (!queue.length) { toast("Nothing waiting"); return; }
+  queueIdx = 0;
+  openItem(queue[0]);
 }
 
-/* ---------- outfit shuffle ---------- */
+/* ================= outfit ================= */
 function shuffle() {
   const pick = (slot) => {
-    const pool = items.filter(i => cat(i.cat).slot === slot && !i.forSale);
+    const pool = items.filter(i => i.cat && cat(i.cat).slot === slot && !i.forSale && !i.draft);
     return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
   };
-  const pieces = [];
+  const out = [];
   const top = pick("top");
-  const bottom = pick("bottom");
-  const shoes = pick("shoes");
-  if (top) pieces.push(top);
-  if (bottom && cat(top?.cat || "").id !== "dresses") pieces.push(bottom);
-  if (Math.random() < 0.6) { const outer = pick("outer"); if (outer) pieces.push(outer); }
-  if (Math.random() < 0.5) { const extra = pick("extra"); if (extra) pieces.push(extra); }
-  if (shoes) pieces.push(shoes);
-  const body = $("#outfitBody");
-  if (pieces.length < 2) {
-    body.innerHTML = `<p class="hint">Not enough clothes catalogued yet to build an outfit — add some tops, bottoms and shoes first! 🎽</p>`;
-  } else {
-    body.innerHTML = pieces.map(i => {
-      const c = cat(i.cat);
-      const em = i.photo ? `<img src="${i.photo}" alt="">` : c.emoji;
-      return `<div class="piece"><div class="em">${em}</div><div><b>${esc(i.name)}</b><span>${[esc(i.brand), c.label].filter(Boolean).join(" · ")}</span></div></div>`;
-    }).join("");
-  }
-  $("#outfitModal").showModal();
+  if (top) out.push(top);
+  if (!top || top.cat !== "dresses") { const b = pick("bottom"); if (b) out.push(b); }
+  if (Math.random() < 0.6) { const o = pick("outer"); if (o) out.push(o); }
+  if (Math.random() < 0.5) { const e = pick("extra"); if (e) out.push(e); }
+  const sh = pick("shoes"); if (sh) out.push(sh);
+
+  $("#outfitBody").innerHTML = out.length < 2
+    ? `<p class="hint">Not enough catalogued clothes yet — add a few tops, bottoms and shoes (with a category set) and try again. 🎽</p>`
+    : out.map(i => {
+        const c = cat(i.cat), u = photoURL(i);
+        return `<div class="piece">
+          <div class="th">${u ? `<img src="${u}" alt="">` : c.emoji}</div>
+          <div><b>${esc(i.name || "Untitled")}</b><span>${[esc(i.brand), c.label].filter(Boolean).join(" · ")}</span></div>
+        </div>`;
+      }).join("");
+  if (!$("#outfitSheet").open) $("#outfitSheet").showModal();
 }
 
-/* ---------- backup ---------- */
-function openBackup() {
-  $("#backupArea").value = JSON.stringify({ items, settings }, null, 1);
+/* ================= backup ================= */
+async function backup() {
+  toast("Packing backup…", 30000);
+  const out = [];
+  for (const i of items) {
+    const { photo, ...rest } = i;
+    out.push(Object.assign(rest, { photoB64: photo ? await blobToB64(photo) : "" }));
+  }
+  const blob = new Blob([JSON.stringify({ v: 2, settings, items: out })], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `everything-i-own-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast("Backup downloaded");
+}
+
+async function restore(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); }
+  catch { toast("That file isn't a valid backup"); return; }
+  const incoming = Array.isArray(data) ? data : data.items;
+  if (!Array.isArray(incoming)) { toast("That file isn't a valid backup"); return; }
+  if (!confirm(`Replace your current ${items.length} item(s) with the ${incoming.length} in this backup?`)) return;
+
+  for (const i of items) { dropURL(i.id); await idbDel(i.id); }
+  items = [];
+  for (const raw of incoming) {
+    const { photoB64, photo, ...rest } = raw;
+    const b64 = photoB64 || (typeof photo === "string" && photo.startsWith("data:") ? photo.split(",")[1] : "");
+    let blob = null;
+    if (b64) { try { blob = b64ToBlob(b64); } catch {} }
+    const item = Object.assign(
+      { id: crypto.randomUUID(), added: Date.now(), draft: false, condition: "Good" },
+      rest, { photo: blob }
+    );
+    await idbPut(item);
+    items.push(item);
+  }
+  items.sort((a, b) => b.added - a.added);
+  if (data.settings) { settings = Object.assign(settings, data.settings); saveSettings(); }
+  render();
+  toast(`Restored ${items.length} items`);
+}
+
+/* bring across any inventory saved by the first version */
+async function migrate() {
+  const old = load(OLD_ITEMS, null);
+  if (!Array.isArray(old) || !old.length) return;
+  for (const o of old) {
+    let blob = null;
+    if (typeof o.photo === "string" && o.photo.startsWith("data:")) {
+      try { blob = b64ToBlob(o.photo.split(",")[1]); } catch {}
+    }
+    const item = Object.assign({}, o, { photo: blob, draft: false });
+    await idbPut(item);
+    items.push(item);
+  }
+  items.sort((a, b) => b.added - a.added);
+  localStorage.removeItem(OLD_ITEMS);
+  toast(`Brought over ${old.length} items from before`);
+}
+
+/* ================= events ================= */
+$("#snapBtn").addEventListener("click", () => $("#camIn").click());
+$("#galleryBtn").addEventListener("click", () => $("#galIn").click());
+$("#camIn").addEventListener("change", e => { addPhotos(e.target.files); e.target.value = ""; });
+$("#galIn").addEventListener("change", e => { addPhotos(e.target.files); e.target.value = ""; });
+$("#swapIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  const i = items.find(x => x.id === openId);
+  if (!f || !i) return;
+  try {
+    i.photo = await resize(f, 1200);
+    dropURL(i.id);
+    await idbPut(i);
+    openItem(i.id); render();
+  } catch { toast("Couldn't read that image"); }
+});
+$("#restoreIn").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (f) restore(f); });
+
+$("#content").addEventListener("click", e => {
+  const t = e.target.closest(".tile");
+  if (t) { queueIdx = -1; queue = []; openItem(t.dataset.id); }
+});
+$("#content").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const t = e.target.closest(".tile");
+  if (t) { e.preventDefault(); queueIdx = -1; queue = []; openItem(t.dataset.id); }
+});
+$("#chips").addEventListener("click", e => {
+  const c = e.target.closest("[data-f]");
+  if (c) { filter = c.dataset.f; render(); }
+});
+$("#search").addEventListener("input", e => { query = e.target.value.trim(); render(); });
+$("#sort").addEventListener("change", e => { sortBy = e.target.value; render(); });
+
+$("#itemForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  await saveOpen();
+  $("#itemSheet").close();
+  toast("Saved ✓");
+});
+$("#nextBtn").addEventListener("click", async () => {
+  await saveOpen();
+  queueIdx++;
+  if (queueIdx < queue.length) openItem(queue[queueIdx]);
+  else { $("#itemSheet").close(); toast("All reviewed 🎉"); }
+});
+$("#deleteBtn").addEventListener("click", async () => {
+  const i = items.find(x => x.id === openId);
+  if (!i) return;
+  if (!confirm(`Delete “${i.name || "this item"}”?`)) return;
+  dropURL(i.id);
+  await idbDel(i.id);
+  items = items.filter(x => x.id !== i.id);
+  $("#itemSheet").close();
+  render();
+  toast("Deleted");
+});
+$("#f-sale").addEventListener("change", syncSale);
+$("#f-name").addEventListener("input", syncSale);
+$("#f-brand").addEventListener("input", syncSale);
+
+$("#outfitBtn").addEventListener("click", shuffle);
+$("#reshuffle").addEventListener("click", shuffle);
+
+$("#settingsBtn").addEventListener("click", () => {
   $("#vintedSite").value = settings.vinted;
   $("#currency").value = settings.currency;
-  $("#backupModal").showModal();
-}
-function restoreBackup() {
-  try {
-    const data = JSON.parse($("#backupArea").value);
-    const incoming = Array.isArray(data) ? data : data.items;
-    if (!Array.isArray(incoming)) throw new Error("no items array");
-    if (!confirm(`Replace your current ${items.length} item(s) with the ${incoming.length} item(s) in this backup?`)) return;
-    items = incoming;
-    if (data.settings) { settings = Object.assign(settings, data.settings); saveSettings(); }
-    saveItems();
-    $("#backupModal").close();
-    toast("Backup restored ✓");
-    render();
-  } catch {
-    toast("That doesn't look like a valid backup");
-  }
-}
-
-/* ---------- samples ---------- */
-function loadSamples() {
-  const now = Date.now();
-  const mk = (o, i) => Object.assign({
-    id: crypto.randomUUID(), added: now - i * 1000, brand: "", size: "", color: "",
-    condition: "Good", value: "", forSale: false, ask: "", notes: "", photo: ""
-  }, o);
-  items = [
-    { name: "White oxford shirt", cat: "tops", brand: "Uniqlo", size: "M", color: "white", condition: "Excellent", value: 12 },
-    { name: "Vintage band tee", cat: "tops", brand: "", size: "M", color: "black", condition: "Worn in", value: 18, forSale: true, ask: 22, notes: "Bought at a flea market, great fade" },
-    { name: "Selvedge jeans", cat: "bottoms", brand: "Levi's", size: "32W 32L", color: "indigo", condition: "Good", value: 40 },
-    { name: "Wool overcoat", cat: "outerwear", brand: "COS", size: "M", color: "camel", condition: "Excellent", value: 90 },
-    { name: "Chelsea boots", cat: "shoes", brand: "Dr. Martens", size: "EU 43", color: "black", condition: "Good", value: 60 },
-    { name: "Running trainers", cat: "shoes", brand: "New Balance", size: "EU 43", color: "grey", condition: "Worn in", value: 25, forSale: true, ask: 30 },
-    { name: "Corduroy cap", cat: "accessories", brand: "Carhartt", size: "OS", color: "brown", condition: "Excellent", value: 15 },
-    { name: "Noise-cancelling headphones", cat: "tech", brand: "Sony", condition: "Good", value: 120, notes: "WH-1000XM4, right pad replaced" },
-    { name: "Polaroid camera", cat: "hobby", brand: "Polaroid", condition: "Well-loved", value: 45, forSale: true, ask: 55, notes: "Comes with half a pack of film" },
-    { name: "Cast iron skillet", cat: "home", brand: "Lodge", condition: "Excellent", value: 30 }
-  ].map(mk);
-  saveItems();
-  toast("Sample items loaded — replace them with your own!");
+  $("#apiKey").value = getKey();
+  $("#setSheet").showModal();
+});
+$("#vintedSite").addEventListener("change", e => { settings.vinted = e.target.value; saveSettings(); render(); });
+$("#currency").addEventListener("change", e => { settings.currency = e.target.value; saveSettings(); render(); });
+$("#saveKey").addEventListener("click", () => {
+  const k = $("#apiKey").value.trim();
+  if (!k) { toast("Paste a key first"); return; }
+  localStorage.setItem(KEY_KEY, k);
   render();
-}
-
-/* ---------- events ---------- */
-$("#addBtn").addEventListener("click", () => openEditor(null));
-$("#shuffleBtn").addEventListener("click", shuffle);
-$("#reshuffle").addEventListener("click", shuffle);
-$("#backupBtn").addEventListener("click", openBackup);
-$("#itemForm").addEventListener("submit", submitItem);
-$("#deleteBtn").addEventListener("click", deleteItem);
-$("#f-sale").addEventListener("change", syncSaleBox);
-$("#f-name").addEventListener("input", syncSaleBox);
-$("#f-brand").addEventListener("input", syncSaleBox);
-$("#f-photo").addEventListener("change", (e) => { if (e.target.files[0]) readPhoto(e.target.files[0]); });
-$("#clearPhoto").addEventListener("click", () => { pendingPhoto = null; $("#f-photo").value = ""; syncPhotoThumb(); });
-$("#search").addEventListener("input", (e) => { query = e.target.value.trim(); render(); });
-$("#sort").addEventListener("change", (e) => { sortBy = e.target.value; render(); });
-$("#chips").addEventListener("click", (e) => {
-  const chip = e.target.closest("[data-filter]");
-  if (!chip) return;
-  filter = chip.dataset.filter;
+  toast("Key saved — AI reading is on ✨");
+});
+$("#clearKey").addEventListener("click", () => {
+  localStorage.removeItem(KEY_KEY);
+  $("#apiKey").value = "";
   render();
+  toast("Key removed");
 });
-$("#content").addEventListener("click", (e) => {
-  if (e.target.closest("[data-stop]")) return; // vinted links pass through
-  const card = e.target.closest(".card");
-  if (card) openEditor(card.dataset.id);
-});
-$("#content").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") {
-    const card = e.target.closest(".card");
-    if (card) { e.preventDefault(); openEditor(card.dataset.id); }
-  }
-});
-$("#copyBackup").addEventListener("click", async () => {
-  const area = $("#backupArea");
-  area.select();
-  try { await navigator.clipboard.writeText(area.value); toast("Copied — paste it somewhere safe"); }
-  catch { document.execCommand("copy"); toast("Copied"); }
-});
-$("#restoreBackup").addEventListener("click", restoreBackup);
-$("#vintedSite").addEventListener("change", (e) => { settings.vinted = e.target.value; saveSettings(); render(); });
-$("#currency").addEventListener("change", (e) => { settings.currency = e.target.value; saveSettings(); render(); });
+$("#backupBtn").addEventListener("click", backup);
+$("#restoreBtn").addEventListener("click", () => $("#restoreIn").click());
+
 document.querySelectorAll("[data-close]").forEach(b =>
   b.addEventListener("click", () => document.getElementById(b.dataset.close).close()));
 document.querySelectorAll("dialog").forEach(d =>
-  d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+  d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
-render();
+/* ================= boot ================= */
+(async function boot() {
+  fillSelects();
+  try {
+    db = await openDB();
+    items = await idbAll();
+    items.sort((a, b) => b.added - a.added);
+    await migrate();
+  } catch {
+    toast("Storage unavailable — is this a private window?", 6000);
+  }
+  render();
+})();
 </script>
 </body>
 </html>
