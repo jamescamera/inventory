@@ -2,7 +2,9 @@
 
 A fun, single-file personal inventory for your clothes and other possessions.
 
-**Just open `index.html` in any browser** — no install, no server, no accounts.
+**▶ Live: https://jamescamera.github.io/inventory/**
+
+Or just open `index.html` in any browser — no install, no server, no accounts.
 
 ## Features
 
